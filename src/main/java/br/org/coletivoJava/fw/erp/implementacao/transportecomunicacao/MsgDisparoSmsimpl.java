@@ -40,9 +40,14 @@ public class MsgDisparoSmsimpl extends RepositorioLinkEntidadesGenerico
     @Override
     public String dispararInicioComunicacao(
             com.super_bits.modulosSB.SBCore.modulos.comunicacao.ComoDialogo comoDialogo) {
-        String telefone = UtilCRCStringTelefone.gerarNumeroTelefoneInternacional(contato.getTelefone());
+        String telefone = null;
+        if (CarameloCode.isEmModoProducao()) {
+            telefone = UtilCRCStringTelefone.gerarNumeroTelefoneInternacional(contato.getTelefone());
+        } else {
+            telefone = "+5531984178550";
+        }
 
-        ItfRespostaWebServiceSimples resposta = FabIntegracaoSMS.ENVIAR_MENSAGEM.getAcao("+5531984178550", "Teste 2").getResposta();
+        ItfRespostaWebServiceSimples resposta = FabIntegracaoSMS.ENVIAR_MENSAGEM.getAcao(telefone, "Teste 2").getResposta();
 
         if (!resposta.isSucesso()) {
             return null;
